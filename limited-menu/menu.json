@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T10:21:46.950Z",
+  "checkedAt": "2026-11-30T10:44:40.759Z",
   "chains": [
     {
       "id": "sukiya",
@@ -55,20 +55,6 @@
       "official": "https://www.arclandservice.co.jp/katsuya/menu/",
       "status": "ok",
       "items": [
-        {
-          "name": "黒の肉盛り丼",
-          "price": "869円",
-          "url": "https://www.arclandservice.co.jp/katsuya/menu/23780/?identifier=",
-          "image": "https://www.arclandservice.co.jp/katsuya/wp-content/themes/arclandservice-group/assets/img/katsuya/menu/black-fly-don.jpg",
-          "note": "一部店舗を除く"
-        },
-        {
-          "name": "黒の肉盛り丼弁当",
-          "price": "869円",
-          "url": "https://www.arclandservice.co.jp/katsuya/menu/23781/?identifier=",
-          "image": "https://www.arclandservice.co.jp/katsuya/wp-content/themes/arclandservice-group/assets/img/katsuya/menu/TO-black-fly-don.jpg",
-          "note": "持ち帰り"
-        },
         {
           "name": "あいがけ洋風カツライス",
           "price": "869円",
@@ -242,7 +228,7 @@
           "name": "鴨ねぎうどん",
           "price": "890円",
           "url": "https://www.hanamaruudon.com/menu/campaign.html",
-          "image": "https://www.hanamaruudon.com/assets/img/menu/img_campaign_menu.png??20261128192050",
+          "image": "https://www.hanamaruudon.com/assets/img/menu/img_campaign_menu.png??20261130194432",
           "note": "一部店舗を除く",
           "startsAt": "2026-10-21T15:00:00.000Z"
         },
@@ -250,7 +236,7 @@
           "name": "鴨せいろうどん",
           "price": "790円",
           "url": "https://www.hanamaruudon.com/menu/campaign.html",
-          "image": "https://www.hanamaruudon.com/assets/img/menu/img_campaign_menu_02.png??20261128192050",
+          "image": "https://www.hanamaruudon.com/assets/img/menu/img_campaign_menu_02.png??20261130194432",
           "note": "一部店舗を除く",
           "startsAt": "2026-10-21T15:00:00.000Z"
         }

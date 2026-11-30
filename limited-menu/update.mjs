@@ -16,6 +16,12 @@ if (resolve(source) !== resolve(output)) {
     copyFile(new URL(file, import.meta.url), join(output, file))
   ));
 }
-const temporary = join(output, 'menu.json.tmp');
-await writeFile(temporary, JSON.stringify(menu, null, 2) + '\n');
-await rename(temporary, join(output, 'menu.json'));
+const json = JSON.stringify(menu, null, 2);
+for (const [filename, content] of [
+  ['menu.json', json + '\n'],
+  ['menu-data.js', 'globalThis.limitedMenuData = ' + json + ';\n'],
+]) {
+  const temporary = join(output, filename + '.tmp');
+  await writeFile(temporary, content);
+  await rename(temporary, join(output, filename));
+}

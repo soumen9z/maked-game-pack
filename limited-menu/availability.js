@@ -1,4 +1,4 @@
-export function availableItems(items, now = Date.now()) {
+function availableItems(items, now = Date.now()) {
   const weekday = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Tokyo', weekday: 'short',
   }).format(now);

@@ -1,6 +1,4 @@
 
-import { availableItems } from './availability.js';
-
 const labels = {
   sukiya: 'すき家', katsuya: 'かつや', mcd: 'マクドナルド', yoshinoya: '吉野家',
   marugame: '丸亀製麺', hanamaru: 'はなまるうどん', mos: 'モスバーガー',
@@ -78,16 +76,17 @@ function render() {
   }
 }
 
-async function load() {
+function load() {
   try {
-    const response = await fetch('./menu.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('メニュー取得に失敗');
-    data = await response.json();
+    data = globalThis.limitedMenuData;
+    if (!Array.isArray(data?.chains)) throw new Error('メニュー一覧が見つかりません');
     render();
     clock.textContent = '最終更新 ' + dateFormat.format(new Date(data.checkedAt)) + '（日本時間）';
   } catch {
     clock.textContent = 'メニュー一覧を読み込めませんでした';
-    summary.textContent = '時間をおいてページを読み込み直してください。';
+    summary.textContent = location.protocol === 'file:'
+      ? 'menu-data.js が index.html と同じフォルダーにあることを確認してください。'
+      : '時間をおいてページを読み込み直してください。';
   } finally {
     results.setAttribute('aria-busy', 'false');
   }
