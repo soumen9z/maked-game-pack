@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5ed">
+  <title>傘要る？.com</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>傘要る？<span>.com</span></h1>
+      <a href="https://soumen9z.github.io/maked-game-pack/">一覧へ戻る</a>
+    </header>
+
+    <section id="result" class="hero" aria-live="polite">
+      <p id="place">地点が未設定です</p>
+      <h2 id="verdict">傘、どうする？</h2>
+      <p id="summary">お住まいの市区町村を設定すると、これから6時間の予報を確認できます。</p>
+      <button id="refresh" type="button" hidden>予報を更新</button>
+    </section>
+
+    <section id="forecast" class="panel" hidden aria-labelledby="forecast-title">
+      <h2 id="forecast-title">これから6時間</h2>
+      <p id="updated"></p>
+      <ul id="hours" class="hours"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title">地点の設定</h2>
+      <form id="search">
+        <label for="city">市区町村名</label>
+        <div class="search-row">
+          <input id="city" type="search" placeholder="例：横浜市" aria-describedby="search-hint" required>
+          <button type="submit">検索</button>
+        </div>
+        <p id="search-hint">同じ地名が多いときは「上野, 東京都」のように都道府県を入力できます。</p>
+      </form>
+      <button id="locate" class="secondary" type="button">現在地を使う</button>
+      <p id="settings-status" role="status">選んだ地点はこのブラウザに保存されます。</p>
+      <ul id="matches" class="matches"></ul>
+    </section>
+
+    <footer>予報データ提供 <a href="https://open-meteo.com/">Open-Meteo</a></footer>
+  </main>
+</body>
+</html>

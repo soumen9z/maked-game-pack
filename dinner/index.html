@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="冷蔵庫の食材と調理時間から、今日の晩ごはんを提案。">
+<title>きょうの晩ごはん</title>
+<link rel="stylesheet" href="style.css">
+<script src="recipes.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap masthead"><span class="brand">晩ごはん帖</span><time id="date"></time></div></header>
+<main class="wrap">
+  <div class="intro"><h1>きょうの<br>晩ごはん<span>。</span></h1><p>冷蔵庫にあるものと、使える時間から。<br>今夜の一皿を見つけよう。</p></div>
+  <div class="layout">
+    <form id="filters">
+      <h2>今夜の条件</h2>
+      <label for="ingredients">使いたい食材</label>
+      <input id="ingredients" placeholder="例：鶏肉、玉ねぎ" aria-describedby="ingredient-help">
+      <small id="ingredient-help">読点やスペースで複数入力できます。</small>
+      <div class="chips" aria-label="よく使う食材">
+        <button type="button">豚肉</button><button type="button">鶏肉</button><button type="button">卵</button><button type="button">豆腐</button><button type="button">キャベツ</button>
+      </div>
+      <label for="minutes">調理時間</label>
+      <select id="minutes"><option value="15">15分以内</option><option value="25" selected>25分以内</option><option value="40">40分以内</option><option value="0">指定なし</option></select>
+      <label for="style">料理の気分</label>
+      <select id="style"><option value="">おまかせ</option><option>和食</option><option>洋食</option><option>中華</option></select>
+      <button class="primary" type="submit">献立を探す</button>
+    </form>
+    <section class="result" aria-label="献立の提案">
+      <div id="suggestion" aria-live="polite"></div>
+      <button id="next" type="button" hidden>別の候補を見る</button>
+    </section>
+  </div>
+</main>
+</body>
+</html>
