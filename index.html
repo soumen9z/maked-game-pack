@@ -12,6 +12,7 @@
 
     body {
       margin: 0;
+      padding: 24px 12px;
       min-height: 100vh;
       font-family: "Helvetica Neue", Arial, sans-serif;
       display: flex;
@@ -27,10 +28,10 @@
     }
 
     .container {
-      width: 90%;
-      max-width: 500px;
+      width: 100%;
+      max-width: 880px;
       background: rgba(255,255,255,0.9);
-      padding: 40px 30px;
+      padding: 40px clamp(12px, 4vw, 36px);
       border-radius: 25px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
@@ -39,54 +40,89 @@
     h1 {
       margin: 0;
       color: #333;
-      font-size: 32px;
+      font-size: clamp(22px, 6vw, 32px);
     }
 
     .comment {
+      display: grid;
       margin: 20px 0 30px;
       color: #555;
       line-height: 1.7;
-      font-size: 16px;
+      font-size: clamp(14px, 3vw, 16px);
+      text-wrap: balance;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 4vw, 36px);
+    }
+
+    .category {
+      display: grid;
+      grid-template-rows: auto;
+      grid-auto-rows: 1fr;
+      gap: 18px;
+      color: #574595;
+      --button-background: linear-gradient(135deg, #566bd4, #764ba2);
+      --shadow: 102, 126, 234;
+    }
+
+    .apps {
+      color: #096b70;
+      --button-background: linear-gradient(135deg, #087f78, #176b91);
+      --shadow: 22, 148, 151;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(17px, 3vw, 22px);
+      line-height: 1.4;
+      word-break: keep-all;
+      align-content: center;
     }
 
     .button {
-      display: block;
-      margin: 18px auto;
-      padding: 18px;
-      width: 100%;
-
-      background: linear-gradient(
-        135deg,
-        #667eea,
-        #764ba2
-      );
-
+      display: grid;
+      place-items: center;
+      padding: 16px 10px;
+      background: var(--button-background);
       color: white;
       text-decoration: none;
       border-radius: 50px;
-
-      font-size: 18px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      line-height: 1.5;
       font-weight: bold;
-
-      box-shadow: 0 5px 15px rgba(102,126,234,0.4);
-
+      text-wrap: balance;
+      box-shadow: 0 5px 15px rgba(var(--shadow), 0.4);
       transition: 0.3s;
     }
 
     .button:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(102,126,234,0.5);
+      box-shadow: 0 10px 20px rgba(var(--shadow), 0.5);
     }
 
-    .footer {
-      margin-top: 30px;
-      font-size: 13px;
-      color: #888;
+    @media (max-width: 560px) {
+      .container {
+        padding: 24px 12px;
+      }
+
+      .category {
+        gap: 12px;
+      }
+
+      h2 {
+        min-height: 2.8em;
+      }
+
+      .button {
+        padding: 12px 6px;
+        border-radius: 16px;
+      }
     }
   </style>
 </head>
-
-
 <body>
 
 <div class="container">
@@ -94,44 +130,44 @@
   <h1>✨ My Link Page ✨</h1>
 
   <p class="comment">
-    ようこそ！<br>
-    下のボタンから私が作成したページへアクセスできます。<br>
-    お好きなリンクを選択してください。
+    <span>ようこそ！</span>
+    <span>下のボタンから私が作成したページへアクセスできます。</span>
+    <span>お好きなリンクを選択してください。</span>
   </p>
 
+  <div class="categories">
+    <section class="category apps">
+      <h2>便利機能<wbr>ウェブアプリ</h2>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/limited-menu/index.html">
+        今だけメニュー
+      </a>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/dinner/index.html">
+        🍴きょうの晩ごはん
+      </a>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/umbrella/index.html">
+        ☔ 傘要る？.com
+      </a>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/kara4">
+        🎤カラオケガチャ
+      </a>
+    </section>
 
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/game6">
-    🎮数当てゲーム
-  </a>
-
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/kara4">
-    🎤カラオケガチャ
-  </a>
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/buttle2">
-    🕹️数字当てバトルゲーム
-  </a>
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/jankencolorquiz">
-    ジャンケンカラークイズ（試作中）
-  </a>
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/yakuman/index.html">
-    🀄 役満コレクション
-  </a>
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/limited-menu/index.html">
-    今だけメニュー
-  </a>
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/dinner/index.html">
-    🍴きょうの晩ごはん
-  </a>
-
-  <a class="button" href="https://soumen9z.github.io/maked-game-pack/umbrella/index.html">
-    ☔ 傘要る？.com
-  </a>
+    <section class="category games">
+      <h2>ゲーム</h2>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/game6">
+        🎮数当てゲーム
+      </a>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/buttle2">
+        🕹️数字当てバトルゲーム
+      </a>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/jankencolorquiz">
+        ジャンケンカラークイズ（試作中）
+      </a>
+      <a class="button" href="https://soumen9z.github.io/maked-game-pack/yakuman/index.html">
+        🀄 役満コレクション
+      </a>
+    </section>
+  </div>
 
 </div>
 
